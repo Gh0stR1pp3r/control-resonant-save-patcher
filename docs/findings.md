@@ -2,6 +2,14 @@
 
 Recorded September 27, 2026, for patcher v1.2.0 and analyzed game executable version `0.563.737.9`. Treat these as findings for that build. Recheck compatibility after game updates.
 
+## v1.4.3 prerelease (December 18, 2026)
+
+Reproduced [issue #10](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10) with the released v1.4.2 Windows executable and a disposable copy of mixed old and new Steam saves. Two autosaves from public Steam build `27132321` (game file version `0.568.690.9`) used header version 18 and outfit container version 2. Older saves used header 16 and outfit container 1. All inspected RMDB checksums were valid, and global version 23 and world facts version 4 remained supported. The installed game's deserializers establish the new header metadata and outfit list layouts documented in [save-format.md](save-format.md).
+
+The v1.4.3 Windows build selected the newest version 18 save, removed seven targeted applied-entitlement markers, preserved all other header bytes apart from the count and checksum, and backed up all 74 original save and metadata files byte for byte. All 15 supported reward flags were already enabled on that save. A repeat check reported already patched, and an older version 16 save passed inspection. Generated Epic-style fixtures exercised a nonempty preset name and outfit list, missing and false reward flags, and rejection of malformed metadata, unsupported header versions and malformed outfit lists. The Linux executable compiled successfully.
+
+All 15 supported unlock keys and all 11 targeted entitlement IDs were found in the latest installed game definitions. This release covers format compatibility. In-game verification, Linux execution, actual Epic/WGS update 1.5 saves, and cloud persistence remain pending.
+
 ## v1.4.1 release (October 1, 2026)
 
 Current installed game data (EXE `0.564.208.5`, SHA-256 `a2e8e57c86ea60f12de1fa628f8db12014eb296fb259449ea688df9c7ba1497a`) maps category 14 / Remedy-service ID `0x8501EFDB` to `rmd_entitlement_razer`, item ID `0x48A1D491`. Its single granted fact, `wf_da208857baff7481`, hashes to `0x3EE727291BFE7B2B`; the outfit record `dylan_top_razerjacket` uses the same fact. English localization names the outfit **Deathadder Jacket** and its entitlement **Razer Jacket**. The serialized item ID and category are at decompressed entitlement-bundle offsets `0x2244` and `0x2248` in `0xea6067968c670742.bundle`.

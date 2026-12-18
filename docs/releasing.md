@@ -2,6 +2,17 @@
 
 Repository: [Gh0stR1pp3r/control-resonant-save-patcher](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher).
 
+## v1.4.3 prerelease status
+
+Game update 1.5 compatibility for [issue #10](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10). Supports header versions 16 and 18 and outfit container versions 1 and 2. Both builds compiled. The Windows artifact was verified on disposable old and current Steam save copies and generated Epic-style fixtures. See [findings](findings.md) for test details. In-game verification, Linux execution, actual Epic/WGS update 1.5 saves and cloud persistence are pending. The 15 supported rewards and 11 applied-entitlement IDs are retained from v1.4.2. Publish v1.4.3 as a prerelease (`prerelease: true`, `make_latest: false`). The latest stable release remains v1.4.2.
+
+Executable SHA-256 values:
+
+```text
+d009c4a186ce218373a60fc9867f8ff4cde65a2fb4dab9cdee76a18282bd972f  CosmeticSavePatcher.exe
+4cfc161659dafd6dcb9709ac400a4e7bcc02c02358aa2d3e4980e00e25f70f9a  CosmeticSavePatcher-linux-x64
+```
+
 ## v1.4.2 release status
 
 Published as a prerelease on October 16, 2026 and promoted to the latest stable release on October 27, 2026, after the repository owner confirmed it working. This version addresses the Windows 260-character path limitation reported in [issue #8](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/8). The Windows entry point opts out of legacy .NET Framework path handling before I/O and uses an extended-length local/UNC save root for all descendant operations. Requires .NET Framework 4.6.2 or later; it remains a single EXE without a companion configuration file or system-wide long-path setting. Existing filename-component and filesystem limits still apply.

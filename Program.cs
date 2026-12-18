@@ -13,13 +13,13 @@ using System.Text;
 [assembly: AssemblyDescription("Restores supported outfits and items in Control Resonant Steam, Epic Games, and Xbox WGS saves, with automatic backups and checksum validation.")]
 [assembly: AssemblyCompany("Gh0stR1pp3r")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Gh0stR1pp3r and contributors")]
-[assembly: AssemblyVersion("1.4.2.0")]
-[assembly: AssemblyFileVersion("1.4.2.0")]
-[assembly: AssemblyInformationalVersion("1.4.2")]
+[assembly: AssemblyVersion("1.4.3.0")]
+[assembly: AssemblyFileVersion("1.4.3.0")]
+[assembly: AssemblyInformationalVersion("1.4.3")]
 
 internal static class Program
 {
-    const string Version = "1.4.2";
+    const string Version = "1.4.3";
     // Xbox WGS storage support contributed by https://github.com/hdfyeg35.
     static readonly StringComparison PathComparison = System.IO.Path.DirectorySeparatorChar == '\\'
         ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
@@ -124,7 +124,8 @@ internal static class Program
                     "--no-pause  Exit without waiting for Enter.\n\n" +
                     "Restores 15 item unlock flags and removes up to eleven\n" +
                     "associated applied-entitlement entries.\n" +
-                    "Supports the supplied game's header version 16 and global version 23.\n" +
+                    "Supports header versions 16 and 18, global version 23,\n" +
+                    "and outfit container versions 1 and 2.\n" +
                     "Backups include all save sets and preferences in this folder,\n" +
                     "or all indexed WGS containers and metadata, before patching.");
             }
@@ -198,14 +199,25 @@ internal static class Program
     static SaveHeader ParseHeader(string path, byte[] bytes)
     {
         Validate(bytes, System.IO.Path.GetFileName(path));
-        Require(U32(bytes, 16) == 16, "Unsupported header version: " + System.IO.Path.GetFileName(path));
+        uint version = U32(bytes, 16);
+        Require(version == 16 || version == 18, "Unsupported header version: " + System.IO.Path.GetFileName(path));
         uint length = U32(bytes, 45);
         Require(length <= 1024 * 1024, "Unexpected location string length.");
         Bounds(bytes, 49, (long)length + 25);
         StrictUtf8.GetString(bytes, 49, (int)length);
         int pos = 49 + (int)length + 21;
         uint count = U32(bytes, pos);
-        Require(count <= 10000 && pos + 4L + count * 4L == bytes.Length, "Unsupported entitlement list layout.");
+        Require(count <= 10000 && pos + 4L + count * 4L <= bytes.Length, "Unsupported entitlement list layout.");
+        int end = pos + 4 + (int)count * 4;
+        if (version == 18)
+        {
+            // Version 18 appends changeList and gamePreset (length-prefixed name and ID).
+            Bounds(bytes, end, 12);
+            uint presetLength = U32(bytes, end + 4);
+            Require(presetLength <= 1024 * 1024 && end + 12L + presetLength == bytes.Length,
+                "Unsupported header metadata layout.");
+        }
+        else Require(end == bytes.Length, "Unsupported entitlement list layout.");
         var ids = new List<uint>();
         for (int i = 0; i < count; i++) ids.Add(U32(bytes, pos + 4 + i * 4));
         Require(ids.Distinct().Count() == ids.Count, "Duplicate applied entitlements; refusing to guess.");
@@ -226,6 +238,8 @@ internal static class Program
         int pos = header.CountPosition + 4;
         foreach (uint id in remaining)
         { Put32(result, pos, id); pos += 4; }
+        int oldEnd = header.CountPosition + 4 + header.Entitlements.Count * 4;
+        Buffer.BlockCopy(header.Bytes, oldEnd, result, pos, header.Bytes.Length - oldEnd);
         Put32(result, 12, Crc32(result));
         return result;
     }
@@ -266,11 +280,12 @@ internal static class Program
         restoredPreorderFacts = RestoreFacts(facts, PreorderUnlockFacts);
         restoredExtraFacts = RestoreFacts(facts, ExtraUnlockFacts);
 
-        // Recognize a full container, not just a short byte pattern.
+        // Recognize all nine slot records and the version 2 newItems list when present.
         var containers = new List<int>();
         for (int at = oldEnd; at <= original.Length - 188; at++)
         {
-            if (U32(original, at) != 1 || U32(original, at + 4) != 9) continue;
+            uint outfitVersion = U32(original, at);
+            if ((outfitVersion != 1 && outfitVersion != 2) || U32(original, at + 4) != 9) continue;
             var ids = new HashSet<uint>();
             bool valid = true;
             for (int j = 0; j < 9; j++)
@@ -278,6 +293,22 @@ internal static class Program
                 int record = at + 8 + j * 20;
                 uint id = U32(original, record + 4);
                 if (U32(original, record) != 3 || !SlotIds.Contains(id) || !ids.Add(id)) { valid = false; break; }
+            }
+            if (valid && outfitVersion == 2)
+            {
+                // Each newItems entry has a length-prefixed name followed by a uint32 ID.
+                int next = at + 188;
+                if (next > original.Length - 4) continue;
+                uint newItemCount = U32(original, next);
+                next += 4;
+                if (newItemCount > (original.Length - next) / 8) continue;
+                for (int j = 0; j < newItemCount; j++)
+                {
+                    if (next > original.Length - 8) { valid = false; break; }
+                    uint itemNameLength = U32(original, next);
+                    if (itemNameLength > original.Length - next - 8) { valid = false; break; }
+                    next += 8 + (int)itemNameLength;
+                }
             }
             if (valid) containers.Add(at);
         }

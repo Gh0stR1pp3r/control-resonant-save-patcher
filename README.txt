@@ -1,6 +1,19 @@
-CONTROL RESONANT SAVE PATCHER 1.4.2
+CONTROL RESONANT SAVE PATCHER 1.4.3 (PRERELEASE)
 
-Windows long-path fix for issue #8:
+Game update 1.5 save compatibility fix for issue #10:
+https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10
+
+Supports header versions 16 and 18 and outfit container versions 1 and 2.
+Preserves the new save metadata and outfit item list. The reward list
+contains the existing 14 cosmetics and Pickpocket's Tool charm.
+Both builds compiled. The Windows build passed checks on disposable copies
+of older Steam saves and saves from game build 27132321 (0.568.690.9).
+In-game loading, Linux execution, actual Epic/WGS saves and cloud
+persistence await verification. Version 1.4.2 remains the stable release.
+
+Download: https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/tag/v1.4.3
+
+Previous Windows long-path fix for issue #8:
 https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/8
 
 Enables modern .NET Framework path handling and extended-length Windows
@@ -8,16 +21,12 @@ paths for discovery, backups, temporary files, replacement and rollback.
 Requires .NET Framework 4.6.2 or later on Windows. Only the EXE is needed;
 no extra configuration file or system-wide long-path setting is required.
 Backup locations, supported rewards and save safety checks are retained.
-The Linux 1.4.2 build retains its existing path and patching behavior.
-Both builds compiled. The repository owner confirmed v1.4.2 working
+The previous Linux 1.4.2 build retained its existing path and patching behavior.
+The repository owner confirmed v1.4.2 working
 on October 27, 2026. The specific platform, save format and game build
 were not provided; independent long-path, rollback and cloud validation
 were not performed. The issue #3 workaround still applies: move backups
 and the patcher out of the save folder after use.
-
-Download: https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/tag/v1.4.2
-Version 1.4.2 is the latest stable release. The existing executables
-were promoted without rebuilding.
 
 Restores 14 cosmetics and the Pickpocket's Tool charm. Version 1.4.1 adds
 Deathadder Jacket (Razer), flag 0x3EE727291BFE7B2B, and cleanup of its
@@ -289,8 +298,8 @@ Linux (after chmod +x):
 For terminal automation, add --no-pause. Use --help for a short summary.
 
 Supported saves
-Built for the supplied Control Resonant save format: RMDB 2/2, header 16,
-global 23, world facts 4, and the known nine-slot outfit container.
+Built for the analyzed Control Resonant save formats: RMDB 2/2, headers 16
+and 18, global 23, world facts 4, and nine-slot outfit containers 1 and 2.
 WGS additionally validates metadata and indexed byte totals; shared source
 builds for both platforms, with Xbox app WGS usage intended for Windows.
 It stops on bad checksums, unsupported layouts, incomplete newest sets,

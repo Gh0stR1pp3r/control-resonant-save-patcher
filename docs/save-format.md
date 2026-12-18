@@ -1,6 +1,6 @@
 # Save format and patch boundaries
 
-Baseline: v1.4.1; the RMDB payload logic is retained from v1.2.0. See [WGS support](wgs-support.md) for storage metadata and backups. This is a partial decoder for the observed layout, not a general specification of every Control Resonant save version. All offsets below are decimal byte offsets from the start of a file unless stated otherwise. Serialized numbers use little-endian byte order.
+Baseline: v1.4.3 prerelease; game update 1.5 introduces header version 18 and outfit container version 2. See [WGS support](wgs-support.md) for storage metadata and backups. This is a partial decoder for the observed layout, not a general specification of every Control Resonant save version. All offsets below are decimal byte offsets from the start of a file unless stated otherwise. Serialized numbers use little-endian byte order.
 
 ## Save selection and files
 
@@ -29,21 +29,32 @@ Files must be regular files without a reparse-point attribute, between 20 bytes 
 
 CRC uses reflected polynomial `0xEDB88320`, initial value `0xFFFFFFFF`, and final bitwise complement. Recalculate after editing either file. Validate the original CRC before making changes. Player and bundle files receive envelope validation but their payloads are not decoded by the patcher.
 
-## Header version 16
+## Header versions 16 and 18
 
 | Offset / expression | Type | Meaning |
 | --- | --- | --- |
-| 16 | uint32 | Header version 16 |
+| 16 | uint32 | Header version 16 or 18 |
 | 20 | uint64 | Unix timestamp, seconds UTC |
 | 45 | uint32 | Location-string byte length `L` |
 | 49 | `L` bytes | Strict UTF-8 location string |
 | `49 + L` | 21 bytes | Preserved opaque fields |
 | `49 + L + 21` | uint32 | Applied-entitlement count `E` |
-| Count offset + 4 | `E` uint32 values | Applied-entitlement IDs, ending exactly at EOF |
+| Count offset + 4 | `E` uint32 values | Applied-entitlement IDs |
+
+For version 16, the applied-entitlement list ends exactly at EOF. Version 18 appends the following metadata, whose layout was checked against the installed game's deserializer:
+
+| Offset from end of entitlement IDs | Type | Field |
+| --- | --- | --- |
+| 0 | uint32 | `changeList` |
+| 4 | uint32 | `gamePreset` name byte length `P` |
+| 8 | `P` bytes | Preset name |
+| `8 + P` | uint32 | Preset ID, ending exactly at EOF |
+
+The parser limits `P` to 1 MiB, checks the exact length and preserves all metadata bytes when the entitlement list shrinks. The sampled version 18 headers have an empty preset name. Versions 16 and 18 can coexist in a save folder.
 
 The timestamp must be positive and representable through year 9999. The parser limits `L` to 1 MiB and `E` to 10,000, rejects duplicate entitlement IDs, and checks bounds. Preserve the order of retained entitlement entries.
 
-The applied list records which rewards the game has applied. It is not a platform ownership cache. Version 1.4.1 removes only the eleven IDs below when present, updates the count, and recalculates CRC. It does not edit preferences or platform/account ownership.
+The applied list records which rewards the game has applied. It is not a platform ownership cache. Version 1.4.3 removes only the eleven IDs below when present, updates the count, and recalculates CRC. It does not edit preferences or platform/account ownership.
 
 ## Global version 23 / world facts version 4
 
@@ -61,7 +72,7 @@ Boolean keys must be unique and strictly increasing; values must be 0 or 1. Set 
 
 ### Supported unlock facts
 
-In v1.4.1, `PreorderUnlockFacts` contains six entries; `ExtraUnlockFacts` contains nine. The total is **14 cosmetic flags plus one charm flag**. The serialized-layout baseline remains v1.4.0; no new save versions are accepted by this change.
+`PreorderUnlockFacts` contains six entries; `ExtraUnlockFacts` contains nine. The total is **14 cosmetic flags plus one charm flag**, retained from v1.4.1.
 
 | Item | uint64 flag ID | Grant source in game data |
 | --- | --- | --- |
@@ -103,7 +114,7 @@ Observed revocation behavior motivated removing the applied markers while restor
 
 ## Outfit container and fallback selections
 
-Scan the payload after boolean facts for exactly one full 188-byte container: uint32 version 1, uint32 count 9, followed by nine 20-byte records. Each record is five uint32 values: record version 3, slot ID, item ID, material-set ID, override item ID.
+Scan the payload after boolean facts for exactly one supported container: uint32 version 1 or 2, uint32 count 9, followed by nine 20-byte records. Each record is five uint32 values: record version 3, slot ID, item ID, material-set ID, override item ID.
 
 The records must contain each of these slot IDs exactly once:
 
@@ -111,6 +122,8 @@ The records must contain each of these slot IDs exactly once:
 22331ABB 26332107 2733229A 25331F74 1B330FB6
 1C331149 2833242D 24331DE1 21331928
 ```
+
+Version 2 extends the 188-byte version 1 layout with a `newItems` list. A uint32 count is followed by that many entries, each consisting of a uint32 name byte length, the name bytes and a uint32 item ID. The parser bounds-checks the complete list and preserves it byte for byte. Both sampled game update 1.5 saves had empty lists.
 
 Only when at least one of the six preorder facts was absent or false, and the override is `0xFFFFFFFF`, apply these narrowly matched repairs:
 

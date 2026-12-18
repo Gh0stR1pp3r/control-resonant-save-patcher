@@ -4,7 +4,9 @@
 
 **[v1.4.2](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/tag/v1.4.2) is the latest stable release.** The repository owner confirmed it working on October 27, 2026. It adds the Windows long-path fix for [issue #8](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/8).
 
-A Windows and Linux x64 utility for restoring unobtainable outfits/items in supported Control Resonant saves. Version **1.4.2** restores **14 cosmetics plus the Pickpocket's Tool charm** and removes their associated applied-entitlement entries.
+**[v1.4.3 prerelease](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/tag/v1.4.3)** adds compatibility with saves created by game update 1.5, addressing [issue #10](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10).
+
+A Windows and Linux x64 utility for restoring unobtainable outfits/items in supported Control Resonant saves. Version **1.4.3** restores **14 cosmetics plus the Pickpocket's Tool charm** and removes their associated applied-entitlement entries.
 
 **Windows v1.4.1 was tested by the repository owner, who confirmed it works as expected on October 1, 2026, using game file version `0.564.208.5`.** It adds Deathadder Jacket (Razer).
 
@@ -14,10 +16,21 @@ A Windows and Linux x64 utility for restoring unobtainable outfits/items in supp
 
 ## Downloads
 
-The downloads below are **v1.4.2**, available for Windows and Linux x64, with Steam, Epic `.chunk`, and Xbox app / Microsoft Store WGS save support. The repository owner confirmed v1.4.2 working; the specific platform and save format were not provided. Both builds compiled, and the existing prerelease executables were promoted without rebuilding. Cloud persistence remains unconfirmed.
+The **v1.4.3 prerelease** downloads are available for Windows and Linux x64, with Steam, Epic `.chunk`, and Xbox app / Microsoft Store WGS save support. If your saves were created by update 1.5, use the prerelease links below. The Windows build was verified on disposable Steam save copies. Linux compiled successfully; in-game, actual Epic/WGS and cloud behavior await verification.
+
+- **[Windows prerelease: CosmeticSavePatcher.exe](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/download/v1.4.3/CosmeticSavePatcher.exe)**
+- **[Linux x64 prerelease: CosmeticSavePatcher-linux-x64](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/download/v1.4.3/CosmeticSavePatcher-linux-x64)**
+
+Stable v1.4.2 downloads for older save formats:
 
 - **[Windows: CosmeticSavePatcher.exe](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/latest/download/CosmeticSavePatcher.exe)**
 - **[Linux x64: CosmeticSavePatcher-linux-x64](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/latest/download/CosmeticSavePatcher-linux-x64)** — includes .NET; no separate .NET installation or Wine needed. A Linux user reported successful execution in [issue #2](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/2).
+
+## New in 1.4.3 (prerelease)
+
+- Supports header version 18 and outfit container version 2 from game update 1.5 while retaining the previously supported versions 16 and 1.
+- Preserves the new header metadata and outfit item list when patching. The supported rewards are still the same 14 cosmetics and one charm.
+- Windows compatibility was verified on copies of Steam saves from build `27132321` (file version `0.568.690.9`) and older saves. Both Windows and Linux builds compiled.
 
 ## New in 1.4.2
 
@@ -95,7 +108,7 @@ Only the EXE is needed. No Python, installer, internet connection, or administra
 
 ### Windows: Xbox app / Microsoft Store WGS
 
-Use the v1.4.2 Windows download above. Close the game and let any ongoing synchronization finish. Keep a full copy of the WGS account folder before first use.
+Use the Windows download appropriate for your save version above. Close the game and let any ongoing synchronization finish. Keep a full copy of the WGS account folder before first use.
 
 1. Open `%LOCALAPPDATA%\Packages\` and find the game's package folder beginning with `Remedy.CONTROLResonant_`.
 2. Open its `SystemAppData\wgs\` directory, then the account folder containing `containers.index`.
@@ -125,7 +138,7 @@ Press **Win+R**, enter `%LOCALAPPDATA%\Remedy\CONTROLResonant`, and open your ac
 
 1. Close the game and let any ongoing cloud synchronization finish.
 2. Open the account and slot folder described above. Confirm that it contains matching `-header.chunk`, `-persi-global.chunk`, `-player.chunk`, and `-bundle-container.chunk` files.
-3. Put the v1.4.2 patcher for your operating system beside those files. Keep the `.chunk` extensions and the existing `--containerDisplayName.chunk` file.
+3. Put the patcher for your operating system beside those files. Keep the `.chunk` extensions and the existing `--containerDisplayName.chunk` file.
 4. On Windows, double-click `CosmeticSavePatcher.exe`. On Linux, use the terminal commands in the Linux section below.
 5. Read the result, then load the save in game. The newest set is chosen using the timestamp inside its header; all four matching files must be present.
 
@@ -218,7 +231,7 @@ Other outfit choices, preferences, other save sets, and the game executable are 
 
 ## Why entitlement entries can return
 
-`Entitlement entries to remove` counts applied-grant markers, not new items to unlock. Removing a marker is intended to avoid the analyzed revocation path when the game does not recognize its entitlement. Version 1.4.2 removes matching markers without checking live account ownership.
+`Entitlement entries to remove` counts applied-grant markers, not new items to unlock. Removing a marker is intended to avoid the analyzed revocation path when the game does not recognize its entitlement. The patcher removes matching markers without checking live account ownership.
 
 If the game recognizes a grant, it may add its marker again on the next load/save. Running the patcher can then remove that marker again and create another backup even though all supported cosmetics are already enabled. The owner observed seven markers returning in this way; the supplied before/after files showed only a header edit and no cosmetic changes. There is no demonstrated benefit from repeatedly removing those seven markers while those grants remain recognized. You do not need to rerun the patcher after every session if the desired items are still available.
 
@@ -252,7 +265,7 @@ Use `--no-pause` for terminal automation or `--help` for a short summary.
 
 ## Compatibility and status
 
-Supports the analyzed save layout: RMDB 2/2, header version 16, global version 23, world facts version 4, and the known nine-slot outfit container. The program stops on invalid checksums, unsupported layouts, incomplete newest sets, ambiguous newest dates, or unrecognized files ending in `-header` or `-header.chunk`. Some early checkpoints may lack the required nine-slot outfit container; those are rejected if selected.
+Supports the analyzed save layouts: RMDB 2/2, header versions 16 and 18, global version 23, world facts version 4, and nine-slot outfit container versions 1 and 2. The program stops on invalid checksums, unsupported layouts, incomplete newest sets, ambiguous newest dates, or unrecognized files ending in `-header` or `-header.chunk`. Some early checkpoints may lack the required nine-slot outfit container; those are rejected if selected.
 
 **Windows v1.4.1 was tested by the repository owner and confirmed working on October 1, 2026**, following the Deathadder Jacket addition for game file version `0.564.208.5`. This is a user-reported result; no independent post-test save inspection was performed. Earlier Windows v1.2.0 testing covered the expanded promotional rewards on game version `0.563.737.9`. Future game updates may change the format or ownership behavior.
 
