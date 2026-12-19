@@ -2,13 +2,13 @@
 
 Recorded September 27, 2026, for patcher v1.2.0 and analyzed game executable version `0.563.737.9`. Treat these as findings for that build. Recheck compatibility after game updates.
 
-## v1.4.3 prerelease (December 18, 2026)
+## v1.4.3 release (December 18, 2026 prerelease)
 
 Reproduced [issue #10](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10) with the released v1.4.2 Windows executable and a disposable copy of mixed old and new Steam saves. Two autosaves from public Steam build `27132321` (game file version `0.568.690.9`) used header version 18 and outfit container version 2. Older saves used header 16 and outfit container 1. All inspected RMDB checksums were valid, and global version 23 and world facts version 4 remained supported. The installed game's deserializers establish the new header metadata and outfit list layouts documented in [save-format.md](save-format.md).
 
 The v1.4.3 Windows build selected the newest version 18 save, removed seven targeted applied-entitlement markers, preserved all other header bytes apart from the count and checksum, and backed up all 74 original save and metadata files byte for byte. All 15 supported reward flags were already enabled on that save. A repeat check reported already patched, and an older version 16 save passed inspection. Generated Epic-style fixtures exercised a nonempty preset name and outfit list, missing and false reward flags, and rejection of malformed metadata, unsupported header versions and malformed outfit lists. The Linux executable compiled successfully.
 
-All 15 supported unlock keys and all 11 targeted entitlement IDs were found in the latest installed game definitions. This release covers format compatibility. In-game verification, Linux execution, actual Epic/WGS update 1.5 saves, and cloud persistence remain pending.
+All 15 supported unlock keys and all 11 targeted entitlement IDs were found in the latest installed game definitions. This release covers format compatibility. The [original issue reporter](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10#issuecomment-7852941940) confirmed the fix worked on December 18, 2026 (UTC). Their platform and save format were unspecified, so independent in-game verification, Linux execution, actual Epic/WGS update 1.5 saves and cloud persistence remain pending. This confirmation supported the promotion of the existing prerelease artifacts to the stable release.
 
 ## v1.4.1 release (October 1, 2026)
 

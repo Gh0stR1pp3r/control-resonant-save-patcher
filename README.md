@@ -2,9 +2,7 @@
 
 ![Control Resonant](https://exputer.com/wp-content/uploads/2026/08/control-resonant.jpg)
 
-**[v1.4.2](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/tag/v1.4.2) is the latest stable release.** The repository owner confirmed it working on October 27, 2026. It adds the Windows long-path fix for [issue #8](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/8).
-
-**[v1.4.3 prerelease](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/tag/v1.4.3)** adds compatibility with saves created by game update 1.5, addressing [issue #10](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10).
+**[v1.4.3](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/tag/v1.4.3) is the latest stable release.** It adds compatibility with saves created by game update 1.5. The original reporter of [issue #10](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10#issuecomment-7852941940) confirmed the fix worked.
 
 A Windows and Linux x64 utility for restoring unobtainable outfits/items in supported Control Resonant saves. Version **1.4.3** restores **14 cosmetics plus the Pickpocket's Tool charm** and removes their associated applied-entitlement entries.
 
@@ -16,21 +14,17 @@ A Windows and Linux x64 utility for restoring unobtainable outfits/items in supp
 
 ## Downloads
 
-The **v1.4.3 prerelease** downloads are available for Windows and Linux x64, with Steam, Epic `.chunk`, and Xbox app / Microsoft Store WGS save support. If your saves were created by update 1.5, use the prerelease links below. The Windows build was verified on disposable Steam save copies. Linux compiled successfully; in-game, actual Epic/WGS and cloud behavior await verification.
-
-- **[Windows prerelease: CosmeticSavePatcher.exe](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/download/v1.4.3/CosmeticSavePatcher.exe)**
-- **[Linux x64 prerelease: CosmeticSavePatcher-linux-x64](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/download/v1.4.3/CosmeticSavePatcher-linux-x64)**
-
-Stable v1.4.2 downloads for older save formats:
+The **v1.4.3** downloads are available for Windows and Linux x64, with Steam, Epic `.chunk`, and Xbox app / Microsoft Store WGS save support. The Windows build was verified on disposable Steam save copies, and the original issue reporter confirmed the fix. Linux compiled successfully. The reporter's platform and save format were unspecified. Independent in-game, actual Epic/WGS and cloud verification remain pending.
 
 - **[Windows: CosmeticSavePatcher.exe](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/latest/download/CosmeticSavePatcher.exe)**
 - **[Linux x64: CosmeticSavePatcher-linux-x64](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/latest/download/CosmeticSavePatcher-linux-x64)** — includes .NET; no separate .NET installation or Wine needed. A Linux user reported successful execution in [issue #2](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/2).
 
-## New in 1.4.3 (prerelease)
+## New in 1.4.3
 
 - Supports header version 18 and outfit container version 2 from game update 1.5 while retaining the previously supported versions 16 and 1.
 - Preserves the new header metadata and outfit item list when patching. The supported rewards are still the same 14 cosmetics and one charm.
 - Windows compatibility was verified on copies of Steam saves from build `27132321` (file version `0.568.690.9`) and older saves. Both Windows and Linux builds compiled.
+- The [issue #10 reporter](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10#issuecomment-7852941940) confirmed the fix on December 18, 2026 (UTC).
 
 ## New in 1.4.2
 

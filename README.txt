@@ -1,4 +1,4 @@
-CONTROL RESONANT SAVE PATCHER 1.4.3 (PRERELEASE)
+CONTROL RESONANT SAVE PATCHER 1.4.3
 
 Game update 1.5 save compatibility fix for issue #10:
 https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10
@@ -8,8 +8,12 @@ Preserves the new save metadata and outfit item list. The reward list
 contains the existing 14 cosmetics and Pickpocket's Tool charm.
 Both builds compiled. The Windows build passed checks on disposable copies
 of older Steam saves and saves from game build 27132321 (0.568.690.9).
-In-game loading, Linux execution, actual Epic/WGS saves and cloud
-persistence await verification. Version 1.4.2 remains the stable release.
+The original issue #10 reporter confirmed the fix worked on December 18,
+2026 (UTC). Their platform and save format were unspecified.
+Independent in-game loading, Linux execution, actual Epic/WGS saves and
+cloud persistence verification remain pending. Version 1.4.3 is the
+latest stable release.
+https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10#issuecomment-7852941940
 
 Download: https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/tag/v1.4.3
 

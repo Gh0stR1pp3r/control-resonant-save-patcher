@@ -1,6 +1,6 @@
 # Save format and patch boundaries
 
-Baseline: v1.4.3 prerelease; game update 1.5 introduces header version 18 and outfit container version 2. See [WGS support](wgs-support.md) for storage metadata and backups. This is a partial decoder for the observed layout, not a general specification of every Control Resonant save version. All offsets below are decimal byte offsets from the start of a file unless stated otherwise. Serialized numbers use little-endian byte order.
+Baseline: v1.4.3; game update 1.5 introduces header version 18 and outfit container version 2. See [WGS support](wgs-support.md) for storage metadata and backups. This is a partial decoder for the observed layout, not a general specification of every Control Resonant save version. All offsets below are decimal byte offsets from the start of a file unless stated otherwise. Serialized numbers use little-endian byte order.
 
 ## Save selection and files
 

@@ -2,9 +2,9 @@
 
 Repository: [Gh0stR1pp3r/control-resonant-save-patcher](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher).
 
-## v1.4.3 prerelease status
+## v1.4.3 release status
 
-Game update 1.5 compatibility for [issue #10](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10). Supports header versions 16 and 18 and outfit container versions 1 and 2. Both builds compiled. The Windows artifact was verified on disposable old and current Steam save copies and generated Epic-style fixtures. See [findings](findings.md) for test details. In-game verification, Linux execution, actual Epic/WGS update 1.5 saves and cloud persistence are pending. The 15 supported rewards and 11 applied-entitlement IDs are retained from v1.4.2. Publish v1.4.3 as a prerelease (`prerelease: true`, `make_latest: false`). The latest stable release remains v1.4.2.
+Game update 1.5 compatibility for [issue #10](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10). Supports header versions 16 and 18 and outfit container versions 1 and 2. Both builds compiled. The Windows artifact was verified on disposable old and current Steam save copies and generated Epic-style fixtures. See [findings](findings.md) for test details. The [original issue reporter](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/issues/10#issuecomment-7852941940) confirmed the fix worked on December 18, 2026 (UTC). Their platform and save format were unspecified. Independent in-game verification, Linux execution, actual Epic/WGS update 1.5 saves and cloud persistence are pending. The 15 supported rewards and 11 applied-entitlement IDs are retained from v1.4.2. Version 1.4.3 is the latest stable release (`prerelease: false`, `make_latest: true`), promoted with the original executable assets and tag. Updated downloadable instructions have a refreshed checksum.
 
 Executable SHA-256 values:
 
@@ -19,7 +19,7 @@ Published as a prerelease on October 16, 2026 and promoted to the latest stable 
 
 Backup locations, reward flags, entitlement behavior, validation, full-backup checks and rollback logic are retained. Linux only receives the version bump. Both artifacts compiled. The repository owner confirmed v1.4.2 working on October 27, 2026. The confirmation did not specify platform, save format, game build or path length; no independent post-test save inspection or rollback/cloud validation was performed. The map/autosave workaround remains applicable.
 
-Version 1.4.2 is the latest stable release (`prerelease: false`, `make_latest: true`). Promotion changes documentation and release status only. Preserve both executable assets and the original v1.4.2 tag; refresh downloadable instructions and their checksum when updating documentation.
+Version 1.4.2 was the latest stable release before v1.4.3. Promotion changed documentation and release status only. Preserve both executable assets and the original v1.4.2 tag; refresh downloadable instructions and their checksum when updating documentation.
 
 Published executable SHA-256 values:
 
@@ -28,7 +28,7 @@ Published executable SHA-256 values:
 7801e1dfdecf9be890c05e48685e724b9b1ef2dc54de5b5de4914e82cfb3c6b3  CosmeticSavePatcher-linux-x64
 ```
 
-The documented baseline is [v1.4.2](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/tag/v1.4.2). Inspect the current branch, tags, release, and task instructions before publishing. Local scripts used by the original maintainer are not part of this repository and should not be assumed available to a future agent.
+The documented baseline is [v1.4.3](https://github.com/Gh0stR1pp3r/control-resonant-save-patcher/releases/tag/v1.4.3). Inspect the current branch, tags, release, and task instructions before publishing. Local scripts used by the original maintainer are not part of this repository and should not be assumed available to a future agent.
 
 ## v1.4.1 release status
 
